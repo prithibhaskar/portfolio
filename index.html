@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prithi Bhaskar — Forward Deployed Engineer focused on applied AI, production agents, evaluation, and customer-facing delivery.">
+  <title>Prithi Bhaskar | Forward Deployed Engineer</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #64748b;
+      --line: #dbe4ee;
+      --surface: #ffffff;
+      --soft: #f4f8fc;
+      --blue: #2563eb;
+      --blue-dark: #1d4ed8;
+      --teal: #0f766e;
+      --gold: #b7791f;
+      --shadow: 0 18px 50px rgba(31, 54, 85, .10);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: linear-gradient(180deg, #f8fbff 0%, #ffffff 42%);
+      font: 16px/1.65 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue-dark); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .nav {
+      position: sticky; top: 0; z-index: 5;
+      border-bottom: 1px solid rgba(219, 228, 238, .88);
+      background: rgba(248, 251, 255, .90);
+      backdrop-filter: blur(14px);
+    }
+    .nav-inner { min-height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.02em; color: var(--ink); }
+    .nav-links { display: flex; gap: 20px; flex-wrap: wrap; font-size: .92rem; }
+    .nav-links a { color: var(--muted); }
+    .hero { padding: 92px 0 68px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--blue-dark); font-size: .8rem; font-weight: 800;
+      letter-spacing: .15em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--blue); }
+    h1, h2, h3 { line-height: 1.12; letter-spacing: -.04em; margin: 0; }
+    h1 { max-width: 820px; margin-top: 18px; font-size: clamp(3rem, 8vw, 6.7rem); }
+    .hero-copy { max-width: 760px; margin: 26px 0 0; color: #40516b; font-size: clamp(1.12rem, 2vw, 1.38rem); }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 18px; border-radius: 999px;
+      border: 1px solid var(--blue); background: var(--blue); color: #fff; font-weight: 750;
+    }
+    .button:hover { background: var(--blue-dark); text-decoration: none; }
+    .button.secondary { border-color: var(--line); background: #fff; color: var(--ink); }
+    .button.secondary:hover { border-color: var(--blue); color: var(--blue-dark); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 54px; }
+    .stat { padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: rgba(255,255,255,.8); box-shadow: 0 8px 22px rgba(31,54,85,.05); }
+    .stat strong { display: block; color: var(--blue-dark); font-size: 1.7rem; letter-spacing: -.04em; }
+    .stat span { color: var(--muted); font-size: .9rem; }
+    section { padding: 76px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
+    .section-heading h2 { font-size: clamp(2rem, 4vw, 3.3rem); }
+    .section-heading p { max-width: 500px; margin: 0; color: var(--muted); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .card { border: 1px solid var(--line); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow); padding: 28px; }
+    .card.soft { background: var(--soft); box-shadow: none; }
+    .card h3 { font-size: 1.55rem; }
+    .label { margin: 0 0 10px; color: var(--teal); font-size: .78rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+    .meta { color: var(--muted); font-size: .93rem; margin: 8px 0 0; }
+    .card p { color: #465a74; }
+    ul { padding-left: 1.2rem; margin: 18px 0 0; }
+    li { margin: 9px 0; color: #40516b; }
+    li::marker { color: var(--blue); }
+    .wide { margin-top: 18px; }
+    .case-study { display: grid; grid-template-columns: .75fr 1.25fr; gap: 28px; align-items: start; }
+    .case-study + .case-study { margin-top: 22px; }
+    .case-intro { position: sticky; top: 96px; }
+    .case-intro .number { display: block; margin-bottom: 14px; color: #b7c5d6; font-size: 4.8rem; font-weight: 900; line-height: .9; }
+    .case-intro h3 { font-size: 2rem; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .pill { padding: 6px 10px; border: 1px solid #cdd9e8; border-radius: 999px; background: #f8fbff; color: #50647d; font-size: .82rem; }
+    .detail-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+    .detail { padding: 18px; border-left: 3px solid #b9d0ff; border-radius: 0 14px 14px 0; background: #f8fbff; }
+    .detail strong { display: block; margin-bottom: 5px; color: var(--ink); }
+    .detail span { color: #53677f; font-size: .94rem; }
+    .architecture { border: 1px solid #ead9b7; background: linear-gradient(135deg, #fffaf0, #fff); }
+    .architecture .label { color: var(--gold); }
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 22px; }
+    .flow-step { min-height: 112px; padding: 15px; border: 1px solid #cbd9f2; border-radius: 15px; background: #f8fbff; }
+    .flow-step strong { display: block; font-size: .9rem; }
+    .flow-step span { display: block; margin-top: 7px; color: var(--muted); font-size: .8rem; line-height: 1.4; }
+    .toolkit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .toolkit .card { padding: 22px; box-shadow: none; }
+    .toolkit h3 { font-size: 1.1rem; letter-spacing: -.02em; }
+    .toolkit p { margin-bottom: 0; color: var(--muted); font-size: .94rem; }
+    .footer { padding: 54px 0 72px; border-top: 1px solid var(--line); color: var(--muted); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer strong { color: var(--ink); }
+    @media (max-width: 800px) {
+      .nav-inner, .footer-inner, .section-heading { align-items: flex-start; flex-direction: column; }
+      .hero { padding-top: 64px; }
+      .stats, .grid-2, .toolkit, .detail-grid, .case-study { grid-template-columns: 1fr; }
+      .case-intro { position: static; }
+      .flow { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 480px) {
+      .shell { width: min(100% - 28px, 1120px); }
+      h1 { font-size: 3.35rem; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .flow { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="shell nav-inner">
+      <a class="brand" href="#top">PB / FDE</a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="#pfizer">Pfizer project</a>
+        <a href="#freelance">Freelance</a>
+        <a href="#toolkit">Toolkit</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero shell">
+      <div class="eyebrow">Forward Deployed Engineer</div>
+      <h1>Turning messy workflows into useful, trustworthy software.</h1>
+      <p class="hero-copy">I build and productionize AI-powered workflows, connect technical systems to customer needs, and make quality measurable through evaluation, automation, and observability.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/prithibhaskar" target="_blank" rel="noreferrer">GitHub profile</a>
+        <a class="button secondary" href="https://www.linkedin.com/in/prithibhaskar/" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a class="button secondary" href="#work">Explore the work</a>
+      </div>
+      <div class="stats" aria-label="Selected outcomes">
+        <div class="stat"><strong>&gt;90%</strong><span>less manual regression work</span></div>
+        <div class="stat"><strong>2 days → 4h</strong><span>release sign-off cycle</span></div>
+        <div class="stat"><strong>10–15/day</strong><span>AI-assisted tests developed</span></div>
+        <div class="stat"><strong>3</strong><span>engineers mentored</span></div>
+      </div>
+    </header>
+
+    <section id="work" class="shell">
+      <div class="section-heading">
+        <h2>Production FDE work</h2>
+        <p>My current work sits at the intersection of customer context, applied AI, software quality, and production delivery.</p>
+      </div>
+
+      <article class="card">
+        <div class="label">Findem · Staff Software Engineer · 2025–Present</div>
+        <h3>Building dependable AI agents for hiring workflows</h3>
+        <p>I work across discovery, implementation, evaluation, and release readiness for agentic workflows used in recruiting and talent intelligence.</p>
+        <div class="detail-grid">
+          <div class="detail"><strong>Customer-facing delivery</strong><span>Handled customer requests for RRA, met with the product team and engineering leads, clarified requirements, and translated feedback into actionable delivery plans and acceptance criteria.</span></div>
+          <div class="detail"><strong>Agent engineering</strong><span>Built and productionized agents for multiple hiring workflows using LangGraph, MCP integrations, structured tool use, and human-in-the-loop controls.</span></div>
+          <div class="detail"><strong>AI evaluation</strong><span>Created evaluation workflows using DeepEval, LLM-as-a-judge patterns, and jev models to assess correctness, groundedness, relevance, and regression risk.</span></div>
+          <div class="detail"><strong>Quality automation</strong><span>Built a Playwright-based QA agent and integrated Playwright MCP with Cline, increasing AI-assisted test development from roughly 4–5 to 10–15 tests per day.</span></div>
+        </div>
+        <ul>
+          <li>Deployed Playwright regression automation that reduced manual regression effort by more than 90% and shortened release sign-off from two days to roughly four hours.</li>
+          <li>Used LangGraph to automate test-cycle orchestration, from scenario generation and execution through evaluation, reporting, and follow-up checks.</li>
+          <li>Added k6 performance signals, Jenkins quality gates, structured logging, root-cause analysis, and release-readiness practices to improve operational confidence.</li>
+          <li>Worked with secure API integrations involving OAuth 2.0, OpenID Connect, secrets management, TLS, API authentication, and secure CI/CD delivery.</li>
+          <li>Led technical reviews and mentored three engineers across automation design, debugging, and production execution.</li>
+        </ul>
+      </article>
+
+      <article class="card wide soft">
+        <div class="label">Earlier engineering foundation</div>
+        <h3>Deployment, observability, and distributed systems</h3>
+        <p>At Cisco, I built automation and application infrastructure that strengthened my production engineering foundation for FDE work.</p>
+        <ul>
+          <li>Developed and deployed a full-stack e-commerce application to test AppDynamics using CI/CD, Docker, Terraform, and AWS.</li>
+          <li>Built Java, Selenium, REST Assured, and Gradle automation that reduced runtime by 65% and automated validation for roughly 90% of issues before release.</li>
+          <li>Worked with Kafka, Node.js, Go, PostgreSQL, MySQL, Cassandra, OpenTelemetry, and AWS infrastructure-as-code patterns.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section id="pfizer" class="shell">
+      <div class="section-heading">
+        <h2>Pfizer channel engagement pilot</h2>
+        <p>A detailed FDE Academy capstone showing how I turn a business problem into an implemented, testable AI workflow.</p>
+      </div>
+
+      <article class="card">
+        <div class="case-study">
+          <div class="case-intro">
+            <span class="number">01</span>
+            <div class="label">FDE Academy · PGP in FDE &amp; Applied AI</div>
+            <h3>From channel signals to action-ready recommendations</h3>
+            <p class="meta">Simulated case study · Implemented project</p>
+            <div class="pill-row">
+              <span class="pill">LangGraph</span><span class="pill">RAG</span><span class="pill">Python</span><span class="pill">Evaluation</span><span class="pill">Human review</span>
+            </div>
+          </div>
+          <div>
+            <p><strong>The problem.</strong> Channel teams need a reliable way to understand inventory, fill-rate, returns, and related operational signals, then move from an ambiguous question to a defensible next action. The workflow must preserve source context and handle uncertainty safely when information is incomplete.</p>
+            <p><strong>What I implemented.</strong> I built a working LangGraph-based prototype with a user-facing interface for exploring channel engagement questions. The graph routes requests through retrieval, structured tool calls, deterministic business rules, and response generation. It returns an evidence-first answer with the supporting source context, the reasoning path, and a clearly bounded recommendation.</p>
+            <div class="flow" aria-label="Pfizer project architecture">
+              <div class="flow-step"><strong>1. Ask</strong><span>Capture the user question and required business context.</span></div>
+              <div class="flow-step"><strong>2. Retrieve</strong><span>Find relevant records and preserve source traceability.</span></div>
+              <div class="flow-step"><strong>3. Reason</strong><span>Use LangGraph orchestration and constrained model steps.</span></div>
+              <div class="flow-step"><strong>4. Validate</strong><span>Apply deterministic rules and evaluation checks.</span></div>
+              <div class="flow-step"><strong>5. Review</strong><span>Route money-moving or uncertain actions to a human.</span></div>
+            </div>
+            <ul>
+              <li>Separated LLM interpretation from calculations and business rules so metrics and thresholds remain deterministic and testable.</li>
+              <li>Added RAG with source traceability, explicit not-found behavior, and response controls that prevent unsupported claims.</li>
+              <li>Designed human review for high-impact decisions and surfaced uncertainty instead of silently filling gaps.</li>
+              <li>Created automated tests and evaluation datasets for retrieval quality, answer relevance, groundedness, and workflow regressions.</li>
+              <li>Documented the implementation as an FDE handoff with user workflow, architecture, assumptions, risks, and next-step recommendations.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="freelance" class="shell">
+      <div class="section-heading">
+        <h2>Freelance work</h2>
+        <p>Independent product and web delivery for a design-led client.</p>
+      </div>
+      <article class="card architecture">
+        <div class="label">Think Design · Freelance web delivery</div>
+        <h3>Taking an architecture studio from brief to live web presence</h3>
+        <p>I designed and developed the public-facing website for Think Design, an architecture, planning, and interiors studio, and deployed the finished experience at <a href="https://thinkdes.in/" target="_blank" rel="noreferrer">thinkdes.in</a>.</p>
+        <div class="detail-grid">
+          <div class="detail"><strong>Client context</strong><span>Translated the studio’s work across architecture, planning, and interiors into a clear digital presence for prospective clients and collaborators.</span></div>
+          <div class="detail"><strong>Product thinking</strong><span>Organized the experience around the studio story, service areas, and project presentation so visitors can understand the practice quickly.</span></div>
+          <div class="detail"><strong>Implementation</strong><span>Built the front-end experience from the studio brief, shaped the page structure and visual system, and handled the path from local code to a live deployment.</span></div>
+          <div class="detail"><strong>Outcome</strong><span>Delivered a shareable, public website that the studio can use as a professional portfolio and first touchpoint for new enquiries.</span></div>
+        </div>
+        <div class="actions">
+          <a class="button secondary" href="https://thinkdes.in/" target="_blank" rel="noreferrer">View live site</a>
+          <a class="button secondary" href="https://github.com/prithibhaskar" target="_blank" rel="noreferrer">View GitHub work</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="toolkit" class="shell">
+      <div class="section-heading">
+        <h2>Working toolkit</h2>
+        <p>The tools matter because they help connect customer intent to a dependable shipped outcome.</p>
+      </div>
+      <div class="toolkit">
+        <div class="card"><h3>Applied AI</h3><p>LangGraph, RAG, MCP, DeepEval, LLM-as-a-judge, jev models, evaluation datasets, prompt and output controls.</p></div>
+        <div class="card"><h3>Quality engineering</h3><p>Playwright, Selenium, REST Assured, k6, Jenkins, regression strategy, release gates, RCA, and test-cycle automation.</p></div>
+        <div class="card"><h3>Production delivery</h3><p>Python, Java, TypeScript, Docker, Terraform, AWS, CI/CD, OAuth 2.0, OIDC, TLS, secrets management, and observability.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div><strong>Prithi Bhaskar</strong><br>Forward Deployed Engineer · Applied AI · Production Systems</div>
+      <div><a href="https://github.com/prithibhaskar" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/prithibhaskar/" target="_blank" rel="noreferrer">LinkedIn</a></div>
+    </div>
+  </footer>
+</body>
+</html>
